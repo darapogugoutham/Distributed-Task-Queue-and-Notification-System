@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NotifyFlow Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/dashboard.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="NotifyFlow navigation">
+        <div class="brand">
+          <span class="prompt">&gt;</span>
+          <span>notifyflow</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="/dashboard">overview</a>
+          <a class="nav-item" href="/docs">swagger</a>
+          <a class="nav-item" href="http://localhost:15672">rabbitmq</a>
+        </nav>
+
+        <div class="api-key-panel">
+          <label for="apiKey">API key</label>
+          <input id="apiKey" type="password" value="dev-api-key" autocomplete="off" />
+          <button id="saveKey" type="button">save</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">distributed task queue</p>
+            <h1>runtime overview</h1>
+          </div>
+          <div id="connectionBadge" class="badge badge-amber">syncing</div>
+        </header>
+
+        <section class="stats-grid" aria-label="Task metrics">
+          <article class="stat-card">
+            <span class="stat-label">created</span>
+            <strong id="tasksCreated" class="stat-value stat-blue">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">completed</span>
+            <strong id="tasksCompleted" class="stat-value stat-green">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">failed</span>
+            <strong id="tasksFailed" class="stat-value stat-amber">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">dead letter</span>
+            <strong id="tasksDeadLetter" class="stat-value stat-red">0</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>tasks</h2>
+            <div id="taskCountBadge" class="badge badge-blue">0 rows</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>id</th>
+                  <th>type</th>
+                  <th>status</th>
+                  <th>retries</th>
+                  <th>created</th>
+                </tr>
+              </thead>
+              <tbody id="taskRows">
+                <tr>
+                  <td colspan="5" class="empty">waiting for tasks...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="log-panel" aria-label="Runtime log">
+        <div class="panel-header">
+          <h2>events</h2>
+          <span id="queueDepthBadge" class="badge badge-amber">queue -</span>
+        </div>
+        <div id="logStream" class="log-stream">
+          <p><span class="log-time">--:--:--</span> <span class="level-info">INFO</span> dashboard boot</p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+  </body>
+</html>
